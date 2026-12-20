@@ -3,11 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Schrodinger Calendar — 2026</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=13">
+  <title>STUDIO V1C3 2027 CALENDAR</title>
+  <link rel="stylesheet" href="style.css?v=2027.16">
 </head>
 <body>
   <div class="desktop">
@@ -15,44 +12,104 @@
       <div class="brand-box">
         <span class="brand-mark">S</span>
         <div>
-          <strong>SCHRODINGER CALENDAR</strong>
-          <span>BANNER DEPOT 2026</span>
+          <strong>STUDIO V1C3 2027 CALENDAR</strong>
+          <span>Schrödinger’s Calendar draws on quantum mechanics.</span> <span>Every article already exists, hidden until its day arrives.</span>
         </div>
       </div>
-      <div class="clock-chip">
+      <div class="clock-chip" title="Seoul · KST">
         <span id="clock-year">2026</span>
-        <span id="clock-date">12.20</span>
-        <span id="clock-time">00:00:00</span>
+        <span id="clock-date">12.01</span>
+        <time id="clock-time">00:00:00</time>
       </div>
       <div class="count-chip">
         <span>OPEN <strong id="opened-count">0</strong></span>
-        <span>WAIT <strong id="waiting-count">0</strong></span>
+        <span>WAIT <strong id="waiting-count">396</strong></span>
       </div>
     </header>
-
-    <p class="hint">A banner turns on when its date arrives. Future days stay as Silkscreen dates. Click a banner or a list title to unfold that day's article.</p>
 
     <div class="tool-bar">
       <label class="search-box">
         <span>SEARCH</span>
-        <input id="article-search" type="search" placeholder="Title, field, date, or text" autocomplete="off">
+        <input id="article-search" type="search" placeholder="Title, topic, date, or source" autocomplete="off">
       </label>
       <div class="view-switch" role="group" aria-label="View mode">
         <button type="button" class="view-btn is-active" data-view="banner" aria-pressed="true">BANNER</button>
         <button type="button" class="view-btn" data-view="list" aria-pressed="false">LIST</button>
       </div>
+      <button type="button" id="motion-toggle" class="win-btn" aria-pressed="false" aria-label="Banner motion">MOTION OFF</button>
     </div>
-    <p class="search-status" id="search-status" hidden></p>
+    <p class="search-status" role="status" id="search-status" hidden></p>
 
-    <a class="v1c3-banner" href="https://v1c3v1c3v1c3.gmbh/" target="_blank" rel="noreferrer">
-      <video src="assets/v1c3-main.mp4?v=1" autoplay muted defaultMuted loop playsinline webkit-playsinline preload="auto" aria-label="STUDIO V1C3 homepage motion"></video>
+    <p class="hint" id="release-note"></p>
+
+    <section class="captcha bevel" aria-labelledby="captcha-title" hidden>
+      <header class="titlebar">
+        <h2 id="captcha-title">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4v4l3 2"/></svg>
+          V1C3 CLOCK.EXE
+        </h2>
+        <span id="clock-mode">KST LIVE</span>
+        <button type="button" id="captcha-toggle" class="tb-btn" aria-expanded="true" aria-controls="captcha-form" aria-label="Collapse the V1C3 clock">−</button>
+      </header>
+      <div id="captcha-form">
+        <div class="captcha-picture">
+          <canvas id="captcha-canvas" role="img" aria-label="Date and time in Seoul"></canvas>
+          <canvas id="type-canvas" role="img" aria-label="CAPTCHA preview" hidden></canvas>
+          <div class="captcha-tools">
+            <button type="button" class="win-btn" id="captcha-audio" aria-label="Hear the date and time" title="Hear the date and time">
+              <svg width="19" height="19" fill="none" stroke="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h4l4-4v14l-4-4H2z" fill="currentColor"/><path d="M13 6q4 4 0 8M16 3q6 7 0 14"/></svg>
+            </button>
+            <button type="button" class="win-btn" id="captcha-refresh" aria-label="Randomize lettering" title="Randomize lettering">
+              <svg width="19" height="19" fill="none" stroke="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 9a7 7 0 1 0 0 4M17 3v6h-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="captcha-controls">
+          <label for="captcha-input">CAPTCHA</label>
+          <div class="type-row">
+            <div class="type-entry">
+              <input id="captcha-input" aria-label="Text for CAPTCHA" type="text" placeholder="Type a CAPTCHA" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="48">
+              <button id="captcha-clear" type="button" title="Clear text" aria-label="Clear text" hidden>×</button>
+            </div>
+            <button class="win-btn" id="live-clock" type="button" title="Clear text and return to the live clock" disabled>
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4v4l3 2"/></svg>
+              LIVE CLOCK
+            </button>
+          </div>
+          <button class="win-btn" id="preset-toggle" type="button" aria-controls="captcha-presets" aria-expanded="false">PRESETS</button>
+          <label class="transparent"><input type="checkbox" id="alpha"> Transparent</label>
+          <button class="win-btn" id="save-png" type="button">SAVE PNG</button>
+        </div>
+        <div id="captcha-presets" role="group" aria-label="CAPTCHA presets" hidden></div>
+        <p role="status" id="captcha-status"></p>
+      </div>
+    </section>
+
+    <a class="v1c3-banner" href="https://v1c3v1c3v1c3.gmbh/" target="_blank" rel="noreferrer" aria-label="TRAVEL TO STUDIO V1C3">
+      <img id="studio-logo" src="assets/travel/01-fire.png" alt="TRAVEL TO STUDIO V1C3" fetchpriority="high">
     </a>
 
-    <main class="banner-wall" id="year-grid" aria-label="2026 banner calendar"></main>
+    <nav id="month-nav" class="month-nav bevel" aria-label="Calendar month">
+      <button type="button" class="win-btn month-step" id="prev-month" aria-label="Previous month">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M12 1v12L2 7Z"/></svg>
+        <span>PREV</span>
+      </button>
+      <label class="month-control">
+        <span id="month-label" aria-hidden="true"></span>
+        <select id="month" aria-label="Choose a month"></select>
+      </label>
+      <button type="button" class="win-btn month-step" id="next-month" aria-label="Next month">
+        <span>NEXT</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1v12L12 7Z"/></svg>
+      </button>
+    </nav>
+    <main class="banner-wall" id="year-grid" aria-label="2026.12 – 2027.12 banner calendar"></main>
   </div>
 
-  <script src="days.js?v=2"></script>
-  <script src="banners.js?v=3"></script>
-  <script src="app.js?v=13"></script>
+  <script src="days.js?v=2027.12"></script>
+  <script src="app.js?v=2027.12"></script>
+  <script src="travel.js?v=2027.12"></script>
+  <script src="captcha-type.js?v=2027.12"></script>
+  <script src="captcha-clock.js?v=2027.13"></script>
 </body>
 </html>

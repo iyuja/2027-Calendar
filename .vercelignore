@@ -1,0 +1,10 @@
+*.py
+prompts/
+banner-recipes.json
+assets/sheets/
+assets/banner-sheet-01.jpg
+
+editorial/
+preview.html
+README.md
+archive-preview.html
