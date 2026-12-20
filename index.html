@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schrodinger Calendar — 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=13">
+</head>
+<body>
+  <div class="desktop">
+    <header class="task-strip">
+      <div class="brand-box">
+        <span class="brand-mark">S</span>
+        <div>
+          <strong>SCHRODINGER CALENDAR</strong>
+          <span>BANNER DEPOT 2026</span>
+        </div>
+      </div>
+      <div class="clock-chip">
+        <span id="clock-year">2026</span>
+        <span id="clock-date">12.20</span>
+        <span id="clock-time">00:00:00</span>
+      </div>
+      <div class="count-chip">
+        <span>OPEN <strong id="opened-count">0</strong></span>
+        <span>WAIT <strong id="waiting-count">0</strong></span>
+      </div>
+    </header>
+
+    <p class="hint">A banner turns on when its date arrives. Future days stay as Silkscreen dates. Click a banner or a list title to unfold that day's article.</p>
+
+    <div class="tool-bar">
+      <label class="search-box">
+        <span>SEARCH</span>
+        <input id="article-search" type="search" placeholder="Title, field, date, or text" autocomplete="off">
+      </label>
+      <div class="view-switch" role="group" aria-label="View mode">
+        <button type="button" class="view-btn is-active" data-view="banner" aria-pressed="true">BANNER</button>
+        <button type="button" class="view-btn" data-view="list" aria-pressed="false">LIST</button>
+      </div>
+    </div>
+    <p class="search-status" id="search-status" hidden></p>
+
+    <a class="v1c3-banner" href="https://v1c3v1c3v1c3.gmbh/" target="_blank" rel="noreferrer">
+      <video src="assets/v1c3-main.mp4?v=1" autoplay muted defaultMuted loop playsinline webkit-playsinline preload="auto" aria-label="STUDIO V1C3 homepage motion"></video>
+    </a>
+
+    <main class="banner-wall" id="year-grid" aria-label="2026 banner calendar"></main>
+  </div>
+
+  <script src="days.js?v=2"></script>
+  <script src="banners.js?v=3"></script>
+  <script src="app.js?v=13"></script>
+</body>
+</html>
